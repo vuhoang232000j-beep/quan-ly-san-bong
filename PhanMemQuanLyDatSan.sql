@@ -1,10 +1,6 @@
 --PHẦN MỀM QUẢN LÝ LỊCH ĐẶT SÂN, VẬN HÀNH & KINH DOANH NỘI BỘ
 -- CỤM SÂN BÓNG ĐÁ CỎ NHÂN TẠO THÀNH CÔNG (03 SÂN 7 NGƯỜI)
 -- File 3/3
--- Nội dung : 08 Views, 08 Functions, 16 Stored Procedures và 12 Triggers
---            triển khai đầy đủ 09 Quy tắc nghiệp vụ (QT01-QT09), công thức
---            tính doanh thu/công suất (G_SD, T_LD) và 12 Use Cases (UC-01..UC-12).
--- Thứ tự chạy: Chạy sau 01_cau_truc_csdl.sql và 02_du_lieu_mau.sql
 
 USE quan_ly_san_bong_thanh_cong;
 
@@ -57,9 +53,7 @@ DROP TRIGGER IF EXISTS trg_thanhtoan_before_delete;
 DROP TRIGGER IF EXISTS trg_nhatky_before_update;
 DROP TRIGGER IF EXISTS trg_nhatky_before_delete;
 
--- ============================================================================
 -- PHẦN 1: FUNCTIONS (HÀM ĐỌC THAM SỐ & TÍNH TOÁN NGHIỆP VỤ)
--- ============================================================================
 DELIMITER //
 
 CREATE FUNCTION fn_lay_tham_so_so(
@@ -326,9 +320,7 @@ END //
 
 DELIMITER ;
 
--- ============================================================================
 -- PHẦN 2: VIEWS (TRUY VẤN TIMELINE SÂN, TỒN KHO, CHỐT CA, BÁO CÁO, NHẬT KÝ)
--- ============================================================================
 
 -- 1. Sơ đồ lịch sân trực quan 7 trạng thái (UC-03, F03)
 CREATE VIEW vw_so_do_lich_san AS
@@ -602,9 +594,8 @@ FROM BanGiaoCa bgc
 JOIN NguoiDung giao ON giao.ma_nd = bgc.nv_giao
 LEFT JOIN NguoiDung nhan ON nhan.ma_nd = bgc.nv_nhan;
 
--- ============================================================================
 -- PHẦN 3: TRIGGERS (TOÀN VẸN NGHIỆP VỤ, TỒN KHO, KHÓA CA & NHẬT KÝ BẤT BIẾN)
--- ============================================================================
+
 DELIMITER //
 
 -- 1. Kiểm tra quy tắc QT01, chống trùng lịch và tính tự động trước khi INSERT DonDatSan
@@ -1021,9 +1012,8 @@ END //
 
 DELIMITER ;
 
--- ============================================================================
 -- PHẦN 4: STORED PROCEDURES (THỦ TỤC LƯU TRỮ CHO UC-01 ĐẾN UC-12)
--- ============================================================================
+
 DELIMITER //
 
 -- UC-01: Đăng nhập & kiểm tra khóa tạm thời
